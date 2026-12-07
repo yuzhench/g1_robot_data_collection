@@ -1,0 +1,9 @@
+[submodule "realhand-L6"]
+	path = realhand-L6
+	url = ../realhand-L6.git
+[submodule "pico-goggle"]
+	path = pico-goggle
+	url = ../pico-goggle.git
+[submodule "G1-policy"]
+	path = G1-policy
+	url = ../G1-policy.git
