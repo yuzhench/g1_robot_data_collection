@@ -4,30 +4,62 @@
     "title": "G1 + L6 Data Collection",
     "intro": "Data collection with the Unitree G1 humanoid and the Realhand L6 dexterous hand. This page tracks the work step by step: what each step involves, when it counts as done, who owns it and how far it has got.",
     "repos": [
-      {"id": "l6", "name": "realhand-L6", "url": "https://github.com/yuzhench/realhand-L6", "visibility": "public", "desc": "L6 hand: CAN driver, read/command loop, web panel, MANO mapping"},
-      {"id": "pico", "name": "pico-goggle", "url": "https://github.com/yuzhench/pico-goggle", "visibility": "private", "desc": "PICO goggle and trackers"},
-      {"id": "g1", "name": "G1-policy", "url": "https://github.com/yuzhench/G1-policy", "visibility": "private", "desc": "G1 body motion"}
+      {
+        "id": "l6",
+        "name": "realhand-L6",
+        "url": "https://github.com/yuzhench/realhand-L6",
+        "visibility": "public",
+        "desc": "L6 hand: CAN driver, read/command loop, web panel, MANO mapping"
+      },
+      {
+        "id": "pico",
+        "name": "pico-goggle",
+        "url": "https://github.com/yuzhench/pico-goggle",
+        "visibility": "private",
+        "desc": "PICO goggle and trackers"
+      },
+      {
+        "id": "g1",
+        "name": "G1-policy",
+        "url": "https://github.com/yuzhench/G1-policy",
+        "visibility": "private",
+        "desc": "G1 body motion"
+      }
     ]
   },
   "steps": [
     {
       "id": "s1",
       "title": "Print the mount between the robot arm and the hand (with wrist camera)",
-      "status": "done",
+      "status": "doing",
       "owner": "",
       "due": "",
       "repos": [],
       "desc": "3D-print the mount that attaches the L6 hand to the robot arm.\n\nThe mount carries a wrist camera, an **Intel RealSense D405**, placed so that it looks from the web of the hand (the gap between thumb and index finger). See the example below.",
       "images": [
-        {"src": "img/wrist-camera-example.jpg", "caption": "Example: where the wrist camera (RealSense D405C, red circle) sits. The picture is from another work (RealMan RM75-6F arm + PsiBot G0-R hand) and serves only as a placement reference."}
+        {
+          "src": "img/wrist-camera-example.jpg",
+          "caption": "Example: where the wrist camera (RealSense D405C, red circle) sits. The picture is from another work (RealMan RM75-6F arm + PsiBot G0-R hand) and serves only as a placement reference."
+        }
       ],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "Mount printed; the L6 attaches to the arm", "done": true},
-        {"id": "c2", "text": "The mount holds the D405 wrist camera, looking from the web between thumb and index finger", "done": true}
+        {
+          "id": "c1",
+          "text": "Mount printed; the L6 attaches to the arm",
+          "done": true
+        },
+        {
+          "id": "c2",
+          "text": "The mount holds the D405 wrist camera, looking from the web between thumb and index finger",
+          "done": false
+        }
       ],
       "notes": [],
-      "updated": {"by": "yuzhen", "at": "2026-12-07"}
+      "updated": {
+        "by": "yuzhen",
+        "at": "2026-12-07"
+      }
     },
     {
       "id": "s2",
@@ -35,16 +67,34 @@
       "status": "done",
       "owner": "",
       "due": "",
-      "repos": ["l6"],
+      "repos": [
+        "l6"
+      ],
       "desc": "Drive the L6 on its own with the code in the realhand-L6 repository: it moves on command and reads back the fingertip tactile feedback.\n\nFollow the Step by step section of the repository README and `examples/00` to `examples/05`. `web/server.py` is a local panel with joint sliders and tactile heat maps.",
       "images": [],
-      "refs": [{"text": "realhand-L6 README", "url": "https://github.com/yuzhench/realhand-L6#readme"}],
+      "refs": [
+        {
+          "text": "realhand-L6 README",
+          "url": "https://github.com/yuzhench/realhand-L6#readme"
+        }
+      ],
       "checklist": [
-        {"id": "c1", "text": "The hand moves on command", "done": true},
-        {"id": "c2", "text": "Fingertip tactile feedback can be read", "done": true}
+        {
+          "id": "c1",
+          "text": "The hand moves on command",
+          "done": true
+        },
+        {
+          "id": "c2",
+          "text": "Fingertip tactile feedback can be read",
+          "done": true
+        }
       ],
       "notes": [],
-      "updated": {"by": "yuzhen", "at": "2026-12-07"}
+      "updated": {
+        "by": "yuzhen",
+        "at": "2026-12-07"
+      }
     },
     {
       "id": "s3",
@@ -56,17 +106,41 @@
       "desc": "Get the Rokoko protocol running on a computer: capture human hand motion with the Rokoko gloves and record it on the computer.\n\nRun Rokoko Studio and the data reading on the desktop computer in the room with the standalone robot arm.\n\nNote: Rokoko Studio officially supports only Windows and Apple-silicon Macs; there is no Linux version. On Linux only Rokoko's Device SDK is available (checked on Rokoko's website on 2026-12-07).",
       "images": [],
       "refs": [
-        {"text": "Rokoko robotics page (which systems Studio and the Device SDK support)", "url": "https://www.rokoko.com/use-cases/robotics"},
-        {"text": "Rokoko Studio download and minimum requirements", "url": "https://support.rokoko.com/hc/en-us/articles/4418023603345"},
-        {"text": "Setting up Smartgloves in Rokoko Studio", "url": "https://support.rokoko.com/hc/en-us/articles/16556553247121"}
+        {
+          "text": "Rokoko robotics page (which systems Studio and the Device SDK support)",
+          "url": "https://www.rokoko.com/use-cases/robotics"
+        },
+        {
+          "text": "Rokoko Studio download and minimum requirements",
+          "url": "https://support.rokoko.com/hc/en-us/articles/4418023603345"
+        },
+        {
+          "text": "Setting up Smartgloves in Rokoko Studio",
+          "url": "https://support.rokoko.com/hc/en-us/articles/16556553247121"
+        }
       ],
       "checklist": [
-        {"id": "c1", "text": "Rokoko Studio installed, gloves connected, live hand motion visible", "done": false},
-        {"id": "c2", "text": "A program on the computer receives the hand motion data live (Rokoko protocol working)", "done": false},
-        {"id": "c3", "text": "A recording is saved locally and can be read back", "done": false}
+        {
+          "id": "c1",
+          "text": "Rokoko Studio installed, gloves connected, live hand motion visible",
+          "done": false
+        },
+        {
+          "id": "c2",
+          "text": "A program on the computer receives the hand motion data live (Rokoko protocol working)",
+          "done": false
+        },
+        {
+          "id": "c3",
+          "text": "A recording is saved locally and can be read back",
+          "done": false
+        }
       ],
       "notes": [],
-      "updated": {"by": "yuzhen", "at": "2026-12-07"}
+      "updated": {
+        "by": "yuzhen",
+        "at": "2026-12-07"
+      }
     },
     {
       "id": "s4",
@@ -74,17 +148,34 @@
       "status": "todo",
       "owner": "",
       "due": "",
-      "repos": ["l6"],
+      "repos": [
+        "l6"
+      ],
       "desc": "Use the human-hand-pose → robot-hand-pose retargeting already in realhand-L6 (`l6hand/retarget.py`: 21 MANO hand keypoints → the 6 joint values of the L6) to map the hand motion captured in step 3 onto the L6.\n\n- Usage example: `examples/06_mano_to_l6.py`\n- The reverse direction, `examples/07_l6_to_mano.py`, helps check the mapping\n- The examples accept `--sim`: get it right on the simulated hand before the real one",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "Rokoko hand data converted into the 21 MANO keypoints the retargeting takes", "done": false},
-        {"id": "c2", "text": "Retargeting gives 6 joint values and the simulated hand (--sim) moves correctly", "done": false},
-        {"id": "c3", "text": "The real hand follows the human hand", "done": false}
+        {
+          "id": "c1",
+          "text": "Rokoko hand data converted into the 21 MANO keypoints the retargeting takes",
+          "done": false
+        },
+        {
+          "id": "c2",
+          "text": "Retargeting gives 6 joint values and the simulated hand (--sim) moves correctly",
+          "done": false
+        },
+        {
+          "id": "c3",
+          "text": "The real hand follows the human hand",
+          "done": false
+        }
       ],
       "notes": [],
-      "updated": {"by": "yuzhen", "at": "2026-12-07"}
+      "updated": {
+        "by": "yuzhen",
+        "at": "2026-12-07"
+      }
     },
     {
       "id": "s5",
@@ -92,17 +183,34 @@
       "status": "todo",
       "owner": "",
       "due": "",
-      "repos": ["l6"],
+      "repos": [
+        "l6"
+      ],
       "desc": "Calibrate the range of motion of the human hand and that of the L6 so that the two match.\n\nReference: the earlier control code for the Inspire hand, [yuzhench/inspire-hand-rh56-py](https://github.com/yuzhench/inspire-hand-rh56-py).",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "Range of each joint of the human hand measured", "done": false},
-        {"id": "c2", "text": "Mapped to the range of the 6 L6 joints and put into the retargeting", "done": false},
-        {"id": "c3", "text": "Checked on the real hand: when the human hand opens fully or makes a fist, the L6 reaches the matching position", "done": false}
+        {
+          "id": "c1",
+          "text": "Range of each joint of the human hand measured",
+          "done": false
+        },
+        {
+          "id": "c2",
+          "text": "Mapped to the range of the 6 L6 joints and put into the retargeting",
+          "done": false
+        },
+        {
+          "id": "c3",
+          "text": "Checked on the real hand: when the human hand opens fully or makes a fist, the L6 reaches the matching position",
+          "done": false
+        }
       ],
       "notes": [],
-      "updated": {"by": "yuzhen", "at": "2026-12-07"}
+      "updated": {
+        "by": "yuzhen",
+        "at": "2026-12-07"
+      }
     },
     {
       "id": "s6",
@@ -110,17 +218,34 @@
       "status": "todo",
       "owner": "",
       "due": "",
-      "repos": ["pico"],
+      "repos": [
+        "pico"
+      ],
       "desc": "Back to the PICO goggle: get the link between the goggle and the 5 trackers working, and record the current body pose of the wearer live on the computer.\n\nPose definition: follow the body counterpart of the MANO hand pose (the SMPL body-joint definition). If PICO has its own definition, follow PICO's.",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "Goggle and the 5 trackers connected", "done": false},
-        {"id": "c2", "text": "The computer receives goggle and tracker data live", "done": false},
-        {"id": "c3", "text": "The computer records the body pose of the wearer live and saves it", "done": false}
+        {
+          "id": "c1",
+          "text": "Goggle and the 5 trackers connected",
+          "done": false
+        },
+        {
+          "id": "c2",
+          "text": "The computer receives goggle and tracker data live",
+          "done": false
+        },
+        {
+          "id": "c3",
+          "text": "The computer records the body pose of the wearer live and saves it",
+          "done": false
+        }
       ],
       "notes": [],
-      "updated": {"by": "yuzhen", "at": "2026-12-07"}
+      "updated": {
+        "by": "yuzhen",
+        "at": "2026-12-07"
+      }
     },
     {
       "id": "s7",
@@ -128,18 +253,39 @@
       "status": "todo",
       "owner": "",
       "due": "",
-      "repos": ["g1"],
+      "repos": [
+        "g1"
+      ],
       "desc": "Without the dexterous hands, hang the G1 from the frame and have it perform basic motions such as walking, squatting and moving the arms.",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "G1 hanging from the frame, no dexterous hands mounted", "done": false},
-        {"id": "c2", "text": "Walking", "done": false},
-        {"id": "c3", "text": "Squatting", "done": false},
-        {"id": "c4", "text": "Arm motion", "done": false}
+        {
+          "id": "c1",
+          "text": "G1 hanging from the frame, no dexterous hands mounted",
+          "done": false
+        },
+        {
+          "id": "c2",
+          "text": "Walking",
+          "done": false
+        },
+        {
+          "id": "c3",
+          "text": "Squatting",
+          "done": false
+        },
+        {
+          "id": "c4",
+          "text": "Arm motion",
+          "done": false
+        }
       ],
       "notes": [],
-      "updated": {"by": "yuzhen", "at": "2026-12-07"}
+      "updated": {
+        "by": "yuzhen",
+        "at": "2026-12-07"
+      }
     },
     {
       "id": "s8",
@@ -147,15 +293,25 @@
       "status": "todo",
       "owner": "",
       "due": "",
-      "repos": ["pico", "g1"],
+      "repos": [
+        "pico",
+        "g1"
+      ],
       "desc": "Connect the goggle and trackers from step 6 to the G1 from step 7, and control the movement of the G1 with the PICO goggle and trackers.",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "The G1 moves under control of the PICO goggle and trackers", "done": false}
+        {
+          "id": "c1",
+          "text": "The G1 moves under control of the PICO goggle and trackers",
+          "done": false
+        }
       ],
       "notes": [],
-      "updated": {"by": "yuzhen", "at": "2026-12-07"}
+      "updated": {
+        "by": "yuzhen",
+        "at": "2026-12-07"
+      }
     },
     {
       "id": "s9",
@@ -163,13 +319,20 @@
       "status": "todo",
       "owner": "",
       "due": "",
-      "repos": ["l6", "pico", "g1"],
+      "repos": [
+        "l6",
+        "pico",
+        "g1"
+      ],
       "desc": "Bring all the previous parts together and get ready to start collecting data.",
       "images": [],
       "refs": [],
       "checklist": [],
       "notes": [],
-      "updated": {"by": "yuzhen", "at": "2026-12-07"}
+      "updated": {
+        "by": "yuzhen",
+        "at": "2026-12-07"
+      }
     }
   ]
 }
