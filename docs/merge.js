@@ -8,7 +8,7 @@
   const byId = (list) => Object.fromEntries((list || []).map((x) => [x.id, x]));
 
   const STEP_FIELDS = ['title', 'desc', 'status', 'owner', 'due', 'repos'];
-  const FIELD_LABEL = { title: '标题', desc: '说明', status: '状态', owner: '负责人', due: '截止日期', repos: '相关仓库', text: '文字', done: '勾选' };
+  const FIELD_LABEL = { title: 'title', desc: 'description', status: 'status', owner: 'owner', due: 'due date', repos: 'repositories', text: 'text', done: 'tick' };
 
   function mergeFields(b, l, r, fields, where, conflicts) {
     for (const f of fields) {
@@ -41,10 +41,10 @@
       if (!bs) { if (!rs) out.steps.push(clone(ls)); continue; }  // new step
       if (!rs) continue;                                          // removed on GitHub: keep it removed
       if (!stepChanged(bs, ls)) continue;
-      const where = '「' + ls.title + '」';
+      const where = '"' + ls.title + '"';
       mergeFields(bs, ls, rs, STEP_FIELDS, where, conflicts);
-      mergeList(bs.checklist, ls.checklist, rs, 'checklist', ['text', 'done'], where + ' 完成标准', conflicts);
-      mergeList(bs.notes, ls.notes, rs, 'notes', ['text'], where + ' 进展记录', conflicts);
+      mergeList(bs.checklist, ls.checklist, rs, 'checklist', ['text', 'done'], where + ' done criteria', conflicts);
+      mergeList(bs.notes, ls.notes, rs, 'notes', ['text'], where + ' progress notes', conflicts);
       rs.updated = clone(ls.updated);
     }
     return { result: out, conflicts };

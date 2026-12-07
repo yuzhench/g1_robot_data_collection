@@ -44,4 +44,4 @@ To bring every submodule to the commit this repository records: `git submodule u
 cd docs && python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-The page reads `docs/tasks.json` through the GitHub API, so it always shows the latest published version, and falls back to the copy served with the page. Edits stay in the browser until "发布" writes them back with the visitor's token. If someone else published in between, the page merges field by field (`docs/merge.js`): the visitor's changes are applied to the latest version, and for a field both people changed, the later publisher's value is kept and the page names it.
+The page reads `docs/tasks.json` through the GitHub API, so it always shows the latest published version, and falls back to the copy served with the page. Edits stay in the browser until "Publish" writes them back with the visitor's token. If someone else published in between, the page merges field by field (`docs/merge.js`): the visitor's changes are applied to the latest version, and for a field both people changed, the later publisher's value is kept and the page names it.

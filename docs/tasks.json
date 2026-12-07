@@ -1,170 +1,170 @@
 {
   "version": 1,
   "project": {
-    "title": "G1 + L6 数据采集",
-    "intro": "用 Unitree G1 人形机器人和 Realhand L6 灵巧手采集数据。下面按顺序列出每一步要做什么、做到什么算完成。\n\n改状态、填负责人、勾清单、写进展都可以直接在页面上做；改完点右上角「发布」，大家就能看到。",
+    "title": "G1 + L6 Data Collection",
+    "intro": "Data collection with the Unitree G1 humanoid and the Realhand L6 dexterous hand. The steps below are in order: what each step involves and when it counts as done.\n\nChange the status, set an owner and a due date, tick the checklist and write progress notes right on this page, then click **Publish** at the top right so everyone sees them.",
     "repos": [
-      {"id": "l6", "name": "realhand-L6", "url": "https://github.com/yuzhench/realhand-L6", "visibility": "公开", "desc": "L6 手：CAN 驱动、读写循环、网页面板、MANO 映射"},
-      {"id": "pico", "name": "pico-goggle", "url": "https://github.com/yuzhench/pico-goggle", "visibility": "私有", "desc": "PICO 眼镜与 tracker"},
-      {"id": "g1", "name": "G1-policy", "url": "https://github.com/yuzhench/G1-policy", "visibility": "私有", "desc": "G1 本体运动"}
+      {"id": "l6", "name": "realhand-L6", "url": "https://github.com/yuzhench/realhand-L6", "visibility": "public", "desc": "L6 hand: CAN driver, read/command loop, web panel, MANO mapping"},
+      {"id": "pico", "name": "pico-goggle", "url": "https://github.com/yuzhench/pico-goggle", "visibility": "private", "desc": "PICO goggle and trackers"},
+      {"id": "g1", "name": "G1-policy", "url": "https://github.com/yuzhench/G1-policy", "visibility": "private", "desc": "G1 body motion"}
     ]
   },
   "steps": [
     {
       "id": "s1",
-      "title": "打印机械臂与机械手之间的 mount(含腕部相机)",
+      "title": "Print the mount between the robot arm and the hand (with wrist camera)",
       "status": "done",
       "owner": "",
       "due": "",
       "repos": [],
-      "desc": "3D 打印把 L6 机械手装到机械臂上的 mount。\n\nmount 上要装腕部相机 **Intel RealSense D405**,摆放位置：从手的虎口看，参考下面的示例图。",
+      "desc": "3D-print the mount that attaches the L6 hand to the robot arm.\n\nThe mount carries a wrist camera, an **Intel RealSense D405**, placed so that it looks from the web of the hand (the gap between thumb and index finger). See the example below.",
       "images": [
-        {"src": "img/wrist-camera-example.jpg", "caption": "示例：腕部相机(RealSense D405C,红圈)的摆放位置。图来自其他工作(RealMan RM75-6F 机械臂 + PsiBot G0-R 手),只作位置参考。"}
+        {"src": "img/wrist-camera-example.jpg", "caption": "Example: where the wrist camera (RealSense D405C, red circle) sits. The picture is from another work (RealMan RM75-6F arm + PsiBot G0-R hand) and serves only as a placement reference."}
       ],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "mount 打印完成，L6 能装到机械臂上", "done": true},
-        {"id": "c2", "text": "mount 上有 D405 腕部相机的安装位，视角从虎口看", "done": true}
+        {"id": "c1", "text": "Mount printed; the L6 attaches to the arm", "done": true},
+        {"id": "c2", "text": "The mount holds the D405 wrist camera, looking from the web between thumb and index finger", "done": true}
       ],
       "notes": [],
       "updated": {"by": "yuzhen", "at": "2026-12-07"}
     },
     {
       "id": "s2",
-      "title": "单独测试机械手：能动、能读触觉",
+      "title": "Test the hand on its own: it moves and reads touch",
       "status": "done",
       "owner": "",
       "due": "",
       "repos": ["l6"],
-      "desc": "用 realhand-L6 仓库里的代码单独驱动 L6:能按命令动，并能读回指尖的触觉反馈。\n\n上手顺序见仓库 README 的 Step by step 和 `examples/00` 到 `examples/05`;`web/server.py` 是带关节滑条和触觉热图的本地面板。",
+      "desc": "Drive the L6 on its own with the code in the realhand-L6 repository: it moves on command and reads back the fingertip tactile feedback.\n\nFollow the Step by step section of the repository README and `examples/00` to `examples/05`. `web/server.py` is a local panel with joint sliders and tactile heat maps.",
       "images": [],
       "refs": [{"text": "realhand-L6 README", "url": "https://github.com/yuzhench/realhand-L6#readme"}],
       "checklist": [
-        {"id": "c1", "text": "手能按命令动", "done": true},
-        {"id": "c2", "text": "能读到指尖的触觉反馈", "done": true}
+        {"id": "c1", "text": "The hand moves on command", "done": true},
+        {"id": "c2", "text": "Fingertip tactile feedback can be read", "done": true}
       ],
       "notes": [],
       "updated": {"by": "yuzhen", "at": "2026-12-07"}
     },
     {
       "id": "s3",
-      "title": "跑通 Rokoko 手套：采集人手动作并存到本地",
+      "title": "Rokoko gloves: capture human hand motion and save it locally",
       "status": "todo",
       "owner": "",
       "due": "",
       "repos": [],
-      "desc": "在电脑上跑通 Rokoko 的协议：用 Rokoko 手套采集人手的动作，记录到电脑本地。\n\n用有单独机械臂的那个房间里的台式机，跑 Rokoko Studio 和数据读取。\n\n注意:Rokoko Studio 官方只支持 Windows 和 Apple 芯片的 Mac,没有 Linux 版;Linux 上只能用 Rokoko 的 Device SDK(2026-12-07 查 Rokoko 官网)。",
+      "desc": "Get the Rokoko protocol running on a computer: capture human hand motion with the Rokoko gloves and record it on the computer.\n\nRun Rokoko Studio and the data reading on the desktop computer in the room with the standalone robot arm.\n\nNote: Rokoko Studio officially supports only Windows and Apple-silicon Macs; there is no Linux version. On Linux only Rokoko's Device SDK is available (checked on Rokoko's website on 2026-12-07).",
       "images": [],
       "refs": [
-        {"text": "Rokoko 机器人用途页(写了 Studio 和 Device SDK 各支持哪些系统)", "url": "https://www.rokoko.com/use-cases/robotics"},
-        {"text": "Rokoko Studio 下载与最低配置", "url": "https://support.rokoko.com/hc/en-us/articles/4418023603345"},
-        {"text": "在 Rokoko Studio 里设置 Smartgloves", "url": "https://support.rokoko.com/hc/en-us/articles/16556553247121"}
+        {"text": "Rokoko robotics page (which systems Studio and the Device SDK support)", "url": "https://www.rokoko.com/use-cases/robotics"},
+        {"text": "Rokoko Studio download and minimum requirements", "url": "https://support.rokoko.com/hc/en-us/articles/4418023603345"},
+        {"text": "Setting up Smartgloves in Rokoko Studio", "url": "https://support.rokoko.com/hc/en-us/articles/16556553247121"}
       ],
       "checklist": [
-        {"id": "c1", "text": "Rokoko Studio 装好，手套连上，能看到实时的手部动作", "done": false},
-        {"id": "c2", "text": "电脑上的程序能实时收到手部动作数据(Rokoko 协议跑通)", "done": false},
-        {"id": "c3", "text": "录一段存到本地，并能读回来", "done": false}
+        {"id": "c1", "text": "Rokoko Studio installed, gloves connected, live hand motion visible", "done": false},
+        {"id": "c2", "text": "A program on the computer receives the hand motion data live (Rokoko protocol working)", "done": false},
+        {"id": "c3", "text": "A recording is saved locally and can be read back", "done": false}
       ],
       "notes": [],
       "updated": {"by": "yuzhen", "at": "2026-12-07"}
     },
     {
       "id": "s4",
-      "title": "人手动作 → L6:用 realhand-L6 的 retarget",
+      "title": "Human hand motion → L6: the retargeting in realhand-L6",
       "status": "todo",
       "owner": "",
       "due": "",
       "repos": ["l6"],
-      "desc": "用 realhand-L6 里现成的人手姿态 → 机械手姿态 retarget(`l6hand/retarget.py`:21 个 MANO 手部关键点 → L6 的 6 个关节值),把第 3 步采到的人手动作映射到 L6 上。\n\n- 用法示例:`examples/06_mano_to_l6.py`\n- 反方向的 `examples/07_l6_to_mano.py` 可以用来检查映射对不对\n- 示例都支持 `--sim`,先在模拟手上跑通再上真手",
+      "desc": "Use the human-hand-pose → robot-hand-pose retargeting already in realhand-L6 (`l6hand/retarget.py`: 21 MANO hand keypoints → the 6 joint values of the L6) to map the hand motion captured in step 3 onto the L6.\n\n- Usage example: `examples/06_mano_to_l6.py`\n- The reverse direction, `examples/07_l6_to_mano.py`, helps check the mapping\n- The examples accept `--sim`: get it right on the simulated hand before the real one",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "Rokoko 的手部数据转成 retarget 需要的 21 个 MANO 关键点", "done": false},
-        {"id": "c2", "text": "retarget 出 6 个关节值，在模拟手(--sim)上动作正确", "done": false},
-        {"id": "c3", "text": "真手跟着人手动", "done": false}
+        {"id": "c1", "text": "Rokoko hand data converted into the 21 MANO keypoints the retargeting takes", "done": false},
+        {"id": "c2", "text": "Retargeting gives 6 joint values and the simulated hand (--sim) moves correctly", "done": false},
+        {"id": "c3", "text": "The real hand follows the human hand", "done": false}
       ],
       "notes": [],
       "updated": {"by": "yuzhen", "at": "2026-12-07"}
     },
     {
       "id": "s5",
-      "title": "标定人手和机械手的活动范围",
+      "title": "Calibrate the range of motion of the human hand and the robot hand",
       "status": "todo",
       "owner": "",
       "due": "",
       "repos": ["l6"],
-      "desc": "标定人手的活动范围和 L6 的活动范围，让两边对得上。\n\n参考：之前 Inspire 手的控制代码仓库 [yuzhench/inspire-hand-rh56-py](https://github.com/yuzhench/inspire-hand-rh56-py)。",
+      "desc": "Calibrate the range of motion of the human hand and that of the L6 so that the two match.\n\nReference: the earlier control code for the Inspire hand, [yuzhench/inspire-hand-rh56-py](https://github.com/yuzhench/inspire-hand-rh56-py).",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "量出人手各关节的活动范围", "done": false},
-        {"id": "c2", "text": "对应到 L6 6 个关节的活动范围，写进 retarget", "done": false},
-        {"id": "c3", "text": "实测：人手张开、握拳时，L6 也到对应的位置", "done": false}
+        {"id": "c1", "text": "Range of each joint of the human hand measured", "done": false},
+        {"id": "c2", "text": "Mapped to the range of the 6 L6 joints and put into the retargeting", "done": false},
+        {"id": "c3", "text": "Checked on the real hand: when the human hand opens fully or makes a fist, the L6 reaches the matching position", "done": false}
       ],
       "notes": [],
       "updated": {"by": "yuzhen", "at": "2026-12-07"}
     },
     {
       "id": "s6",
-      "title": "PICO 眼镜 + 5 个 tracker:实时记录身体姿态",
+      "title": "PICO goggle + 5 trackers: record body pose live",
       "status": "todo",
       "owner": "",
       "due": "",
       "repos": ["pico"],
-      "desc": "回到 PICO 眼镜：跑通眼镜和 5 个 tracker 之间的连接，并在电脑上实时记录当前佩戴者的身体姿态。\n\n身体姿态的定义：参照 MANO 手部姿态对应的身体版本(SMPL 这一套的身体关节定义);如果 PICO 有自己的定义，就按 PICO 的。",
+      "desc": "Back to the PICO goggle: get the link between the goggle and the 5 trackers working, and record the current body pose of the wearer live on the computer.\n\nPose definition: follow the body counterpart of the MANO hand pose (the SMPL body-joint definition). If PICO has its own definition, follow PICO's.",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "眼镜和 5 个 tracker 连通", "done": false},
-        {"id": "c2", "text": "电脑能实时收到眼镜和 tracker 的数据", "done": false},
-        {"id": "c3", "text": "电脑上实时记录佩戴者的身体姿态并存盘", "done": false}
+        {"id": "c1", "text": "Goggle and the 5 trackers connected", "done": false},
+        {"id": "c2", "text": "The computer receives goggle and tracker data live", "done": false},
+        {"id": "c3", "text": "The computer records the body pose of the wearer live and saves it", "done": false}
       ],
       "notes": [],
       "updated": {"by": "yuzhen", "at": "2026-12-07"}
     },
     {
       "id": "s7",
-      "title": "调试 G1 本体：吊在架子上完成基本动作",
+      "title": "Bring up the G1 itself: basic motions while hanging from the frame",
       "status": "todo",
       "owner": "",
       "due": "",
       "repos": ["g1"],
-      "desc": "先不装灵巧手，用架子把 G1 吊起来，让它完成基本动作，比如行走、下蹲、运动手臂。",
+      "desc": "Without the dexterous hands, hang the G1 from the frame and have it perform basic motions such as walking, squatting and moving the arms.",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "不装灵巧手，用架子把 G1 吊好", "done": false},
-        {"id": "c2", "text": "行走", "done": false},
-        {"id": "c3", "text": "下蹲", "done": false},
-        {"id": "c4", "text": "运动手臂", "done": false}
+        {"id": "c1", "text": "G1 hanging from the frame, no dexterous hands mounted", "done": false},
+        {"id": "c2", "text": "Walking", "done": false},
+        {"id": "c3", "text": "Squatting", "done": false},
+        {"id": "c4", "text": "Arm motion", "done": false}
       ],
       "notes": [],
       "updated": {"by": "yuzhen", "at": "2026-12-07"}
     },
     {
       "id": "s8",
-      "title": "用 PICO 眼镜和 tracker 控制 G1 移动",
+      "title": "Control the movement of the G1 with the PICO goggle and trackers",
       "status": "todo",
       "owner": "",
       "due": "",
       "repos": ["pico", "g1"],
-      "desc": "把第 6 步的眼镜 + tracker 和第 7 步的 G1 接起来，用 PICO 眼镜和 tracker 控制 G1 移动。",
+      "desc": "Connect the goggle and trackers from step 6 to the G1 from step 7, and control the movement of the G1 with the PICO goggle and trackers.",
       "images": [],
       "refs": [],
       "checklist": [
-        {"id": "c1", "text": "用 PICO 眼镜和 tracker 控制 G1 移动", "done": false}
+        {"id": "c1", "text": "The G1 moves under control of the PICO goggle and trackers", "done": false}
       ],
       "notes": [],
       "updated": {"by": "yuzhen", "at": "2026-12-07"}
     },
     {
       "id": "s9",
-      "title": "整合所有部分，准备开始采集数据",
+      "title": "Put everything together and get ready to collect data",
       "status": "todo",
       "owner": "",
       "due": "",
       "repos": ["l6", "pico", "g1"],
-      "desc": "把前面所有部分组织到一起，准备开始采集数据。",
+      "desc": "Bring all the previous parts together and get ready to start collecting data.",
       "images": [],
       "refs": [],
       "checklist": [],

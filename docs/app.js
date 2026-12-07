@@ -1,12 +1,12 @@
 'use strict';
 // Progress board for g1_robot_data_collection.
 // Data: docs/tasks.json in the repository. Read through the GitHub API (falls back to the copy served with the page);
-// edits are kept in this browser (localStorage) until "发布" writes them back with the visitor's GitHub token.
+// edits are kept in this browser (localStorage) until "Publish" writes them back with the visitor's GitHub token.
 
 const OWNER = 'yuzhench', REPO = 'g1_robot_data_collection', BRANCH = 'main', PATH = 'docs/tasks.json';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
 const DRAFT_KEY = 'g1dc:draft:v1', NAME_KEY = 'g1dc:name';
-const STATUS = [['todo', '未开始'], ['doing', '进行中'], ['blocked', '受阻'], ['done', '已完成']];
+const STATUS = [['todo', 'Not started'], ['doing', 'In progress'], ['blocked', 'Blocked'], ['done', 'Done']];
 const STATUS_LABEL = Object.fromEntries(STATUS);
 const { merge, changedSteps, clone, same } = TaskMerge;
 
@@ -65,11 +65,11 @@ function b64enc(s) {
 
 // two clicks to delete: the first arms the button for three seconds
 function deleteButton(onConfirm) {
-  const b = h('button', { class: 'x', type: 'button', title: '删除' }, '×');
+  const b = h('button', { class: 'x', type: 'button', title: 'Delete' }, '×');
   let armed = null;
   b.addEventListener('click', () => {
     if (armed) { clearTimeout(armed); onConfirm(); return; }
-    b.textContent = '确定删除?'; b.classList.add('armed');
+    b.textContent = 'Click again to delete'; b.classList.add('armed');
     armed = setTimeout(() => { armed = null; b.textContent = '×'; b.classList.remove('armed'); }, 3000);
   });
   return b;
@@ -90,7 +90,7 @@ function headers(t) {
 }
 async function fetchRemote() {
   const r = await fetch(API + '?ref=' + BRANCH + '&t=' + Date.now(), { headers: headers(token), cache: 'no-store' });
-  if (!r.ok) throw Error('GitHub 返回 ' + r.status);
+  if (!r.ok) throw Error('GitHub returned ' + r.status);
   const j = await r.json();
   let content = j.content;
   if (!content) { // files over 1 MB come without content
@@ -101,19 +101,19 @@ async function fetchRemote() {
 }
 function putError(status) {
   return ({
-    401: '令牌无效或已过期',
-    403: '这个令牌没有写入权限(要先被加为仓库协作者;classic 令牌要勾 public_repo)',
-    404: '这个令牌看不到仓库(fine-grained 令牌只有仓库主人能用，协作者请用 classic 令牌)',
-    409: '同时有别人在发布，请再点一次发布',
-    422: 'GitHub 拒绝了这次写入',
-  })[status] || ('GitHub 返回 ' + status);
+    401: 'the token is invalid or has expired',
+    403: 'this token cannot write (you must be a collaborator on the repository; a classic token needs the public_repo scope)',
+    404: 'this token cannot see the repository (only the owner can use a fine-grained token; collaborators need a classic token)',
+    409: 'someone else published at the same moment; click Publish again',
+    422: 'GitHub refused the write',
+  })[status] || ('GitHub returned ' + status);
 }
 async function checkToken(t) {
   const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`, { headers: headers(t), cache: 'no-store' });
-  if (r.status === 401) throw Error('令牌无效或已过期');
-  if (!r.ok) throw Error('这个令牌读不到仓库(GitHub 返回 ' + r.status + ')');
+  if (r.status === 401) throw Error('The token is invalid or has expired');
+  if (!r.ok) throw Error('This token cannot read the repository (GitHub returned ' + r.status + ')');
   const j = await r.json();
-  if (!j.permissions || !j.permissions.push) throw Error('这个令牌对应的 GitHub 账号还没有这个仓库的写权限。请先让 yuzhen 把你加为协作者');
+  if (!j.permissions || !j.permissions.push) throw Error('The GitHub account of this token cannot write to the repository yet. Ask yuzhen to add you as a collaborator');
 }
 
 // ---------- local draft ----------
@@ -132,12 +132,12 @@ async function load() {
     let remote;
     try {
       remote = await fetchRemote();
-      sourceNote = 'GitHub 上的最新版';
+      sourceNote = 'the latest version on GitHub';
     } catch (e) {
       const r = await fetch('tasks.json', { cache: 'no-store' });
-      if (!r.ok) throw Error('任务文件读不到(' + r.status + ')');
+      if (!r.ok) throw Error('cannot read the task file (' + r.status + ')');
       remote = { sha: null, data: await r.json() };
-      sourceNote = '网站上的副本(GitHub 暂时读不到:' + e.message + ';这份可能比最新版晚一两分钟)';
+      sourceNote = 'the copy served with this page (GitHub unreachable: ' + e.message + '; this copy can lag the latest by a minute or two)';
     }
     base = remote.data;
     const draft = readDraft();
@@ -146,8 +146,8 @@ async function load() {
       else {
         const { result, conflicts } = merge(draft.base, draft.doc, base);
         doc = result;
-        notice('别人在你上次打开之后发布过更新，你本机还没发布的修改已经合并到最新版上。' +
-          (conflicts.length ? '这些地方两边都改过，暂时保留你的版本:' + conflicts.join('、') : ''), conflicts.length ? 'warn' : 'info');
+        notice('Someone published since you last opened this page; your unpublished changes have been merged onto the latest version. ' +
+          (conflicts.length ? 'Both of you changed these, your version is kept for now: ' + conflicts.join('; ') : ''), conflicts.length ? 'warn' : 'info');
       }
     } else doc = clone(base);
     const first = !openIds;
@@ -158,16 +158,16 @@ async function load() {
     render();
     if (first && linked && document.getElementById(linked)) document.getElementById(linked).scrollIntoView();
   } catch (e) {
-    $('#steps').replaceChildren(h('p', { class: 'loading' }, '读取失败:' + e.message));
+    $('#steps').replaceChildren(h('p', { class: 'loading' }, 'Loading failed: ' + e.message));
   } finally { setBusy(false); }
 }
 
 async function publish() {
   const name = myName();
-  if (!name) { $('#me').focus(); notice('发布前先在右上角填上你的名字。', 'warn'); return; }
-  if (!token) { openSettings('发布需要 GitHub 令牌。'); return; }
+  if (!name) { $('#me').focus(); notice('Enter your name at the top right before publishing.', 'warn'); return; }
+  if (!token) { openSettings('Publishing needs a GitHub token.'); return; }
   const changed = changedSteps(base, doc);
-  if (!changed.length) { notice('没有要发布的修改。'); return; }
+  if (!changed.length) { notice('There are no changes to publish.'); return; }
   setBusy(true);
   try {
     for (let attempt = 1; ; attempt++) {
@@ -175,21 +175,21 @@ async function publish() {
       const { result: out, conflicts } = same(remote.data, base) ? { result: clone(doc), conflicts: [] } : merge(base, doc, remote.data);
       const ids = new Set(changed);
       for (const s of out.steps) if (ids.has(s.id)) s.updated = { by: name, at: today() };
-      const titles = out.steps.filter((s) => ids.has(s.id)).map((s) => s.title).join(';');
+      const titles = out.steps.filter((s) => ids.has(s.id)).map((s) => s.title).join('; ');
       const res = await fetch(API, {
         method: 'PUT',
         headers: { ...headers(token), 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: ('进度更新(' + name + '):' + titles).slice(0, 200), content: b64enc(JSON.stringify(out, null, 2) + '\n'), sha: remote.sha, branch: BRANCH }),
+        body: JSON.stringify({ message: ('Progress update (' + name + '): ' + titles).slice(0, 200), content: b64enc(JSON.stringify(out, null, 2) + '\n'), sha: remote.sha, branch: BRANCH }),
       });
       if (res.status === 409 && attempt < 3) continue;
       if (!res.ok) throw Error(putError(res.status));
       base = out; doc = clone(out);
       saveDraft(); render();
-      notice('已发布，别人刷新页面就能看到。' + (conflicts.length ? '这些地方别人也改过，用的是你的版本:' + conflicts.join('、') : ''), conflicts.length ? 'warn' : 'ok');
+      notice('Published. Others see it when they reload the page. ' + (conflicts.length ? 'Someone else also changed these, your version was used: ' + conflicts.join('; ') : ''), conflicts.length ? 'warn' : 'ok');
       return;
     }
   } catch (e) {
-    notice('发布失败:' + e.message + '。你的修改还存在这台电脑的浏览器里，没有丢。', 'error');
+    notice('Publishing failed: ' + e.message + '. Your changes are still saved in this browser.', 'error');
   } finally { setBusy(false); }
 }
 
@@ -208,7 +208,7 @@ function openSettings(msg) {
 
 function openEditor(step, isNew) {
   editing = { step: clone(step), isNew };
-  $('#editor-h').textContent = isNew ? '新增一步' : '编辑这一步';
+  $('#editor-h').textContent = isNew ? 'Add a step' : 'Edit this step';
   $('#ed-title').value = step.title;
   $('#ed-desc').value = step.desc;
   $('#ed-repos').replaceChildren(...doc.project.repos.map((r) =>
@@ -219,7 +219,7 @@ function openEditor(step, isNew) {
 function closeEditor() {
   const dlg = $('#editor');
   if (dlg.returnValue === 'save' && editing) {
-    const title = $('#ed-title').value.trim() || '(未命名)';
+    const title = $('#ed-title').value.trim() || '(untitled)';
     const desc = $('#ed-desc').value;
     const repos = [...document.querySelectorAll('#ed-repos input:checked')].map((i) => i.value);
     if (editing.isNew) {
@@ -237,7 +237,7 @@ function newStep() {
 // ---------- rendering ----------
 function render() {
   const P = doc.project;
-  document.title = P.title + ' · 进度';
+  document.title = P.title + ' · Progress';
   $('#title').textContent = P.title;
   $('#intro').innerHTML = md(P.intro);
   $('#repos').replaceChildren(...P.repos.map((r) =>
@@ -245,7 +245,7 @@ function render() {
       h('span', { class: 'repo-name' }, r.name), h('span', { class: 'vis' }, r.visibility), h('span', { class: 'repo-desc' }, r.desc))));
 
   const n = doc.steps.length, done = doc.steps.filter((s) => s.status === 'done').length;
-  $('#progress-text').textContent = `${done} / ${n} 步完成`;
+  $('#progress-text').textContent = `${done} / ${n} steps done`;
   $('#progress-bar').style.width = (n ? (100 * done) / n : 0) + '%';
 
   const people = new Set([myName()]);
@@ -255,13 +255,13 @@ function render() {
   const next = doc.steps.find((s) => s.status !== 'done');
   const changed = new Set(changedSteps(base, doc));
   $('#steps').replaceChildren(...doc.steps.map((s, i) => stepCard(s, i, s === next, changed.has(s.id))),
-    h('button', { class: 'add-step', type: 'button', onclick: newStep }, '+ 新增一步'));
+    h('button', { class: 'add-step', type: 'button', onclick: newStep }, '+ Add a step'));
 
   const c = changed.size;
-  $('#publish').textContent = c ? `发布(${c} 步有修改)` : '发布';
+  $('#publish').textContent = c ? `Publish (${c} step${c > 1 ? 's' : ''} changed)` : 'Publish';
   $('#publish').classList.toggle('primary', c > 0);
   $('#discard').hidden = c === 0;
-  $('#source').textContent = '读取自' + sourceNote + (c ? ' · 这台电脑上有还没发布的修改' : '');
+  $('#source').textContent = 'Loaded from ' + sourceNote + (c ? ' · this browser has unpublished changes' : '');
 }
 
 function stepCard(s, i, isNext, isChanged) {
@@ -278,12 +278,12 @@ function stepCard(s, i, isNext, isChanged) {
       h('span', { class: 'step-title' }, s.title),
       h('span', { class: 'meta' },
         h('span', { class: 'pill st-' + s.status }, STATUS_LABEL[s.status] || s.status),
-        isNext && h('span', { class: 'pill next' }, '下一步'),
-        isChanged && h('span', { class: 'pill local' }, '未发布'),
+        isNext && h('span', { class: 'pill next' }, 'Next'),
+        isChanged && h('span', { class: 'pill local' }, 'Unpublished'),
         s.repos.map((id) => repoMap[id] && h('span', { class: 'tag' }, repoMap[id].name)),
-        s.owner && h('span', { class: 'who' }, '负责人 ' + s.owner),
-        s.due && h('span', { class: 'due' + (late ? ' late' : '') }, (late ? '已过截止 ' : '截止 ') + s.due),
-        total > 0 && h('span', { class: 'count' }, `清单 ${ticked}/${total}`))),
+        s.owner && h('span', { class: 'who' }, 'Owner: ' + s.owner),
+        s.due && h('span', { class: 'due' + (late ? ' late' : '') }, (late ? 'Overdue since ' : 'Due ') + s.due),
+        total > 0 && h('span', { class: 'count' }, `Checklist ${ticked}/${total}`))),
     h('span', { class: 'chev' }, isOpen ? '▴' : '▾'));
   const card = h('article', { class: 'step st-' + s.status + (isNext ? ' is-next' : ''), id: s.id }, head);
   if (isOpen) card.append(stepBody(s));
@@ -294,12 +294,12 @@ function stepBody(s) {
   const body = h('div', { class: 'step-body' });
 
   body.append(h('div', { class: 'controls' },
-    h('label', {}, '状态',
+    h('label', {}, 'Status',
       h('select', { onchange: (e) => edit(s.id, (x) => { x.status = e.target.value; }) },
         STATUS.map(([v, l]) => h('option', { value: v, selected: v === s.status }, l)))),
-    h('label', {}, '负责人', h('input', { type: 'text', value: s.owner, placeholder: '谁负责', list: 'people', onchange: (e) => edit(s.id, (x) => { x.owner = e.target.value.trim(); }) })),
-    h('label', {}, '截止', h('input', { type: 'date', value: s.due, onchange: (e) => edit(s.id, (x) => { x.due = e.target.value; }) })),
-    h('button', { class: 'ghost', type: 'button', onclick: () => openEditor(s, false) }, '编辑标题和说明')));
+    h('label', {}, 'Owner', h('input', { type: 'text', value: s.owner, placeholder: 'who', list: 'people', onchange: (e) => edit(s.id, (x) => { x.owner = e.target.value.trim(); }) })),
+    h('label', {}, 'Due', h('input', { type: 'date', value: s.due, onchange: (e) => edit(s.id, (x) => { x.due = e.target.value; }) })),
+    h('button', { class: 'ghost', type: 'button', onclick: () => openEditor(s, false) }, 'Edit title and description')));
 
   if (s.desc) body.append(h('div', { class: 'desc', html: md(s.desc) }));
   for (const im of s.images || []) {
@@ -308,43 +308,43 @@ function stepBody(s) {
       im.caption && h('figcaption', {}, im.caption)));
   }
   if (s.refs && s.refs.length) {
-    body.append(h('div', { class: 'refs' }, h('h3', {}, '参考'),
+    body.append(h('div', { class: 'refs' }, h('h3', {}, 'References'),
       h('ul', {}, s.refs.map((r) => h('li', {}, h('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.text))))));
   }
 
   // done criteria
-  const addItem = h('input', { type: 'text', placeholder: '加一条完成标准，回车添加' });
+  const addItem = h('input', { type: 'text', placeholder: 'Add a done criterion, press Enter' });
   const add = () => {
     const text = addItem.value.trim(); if (!text) return;
     edit(s.id, (x) => x.checklist.push({ id: 'c' + uid(), text, done: false }));
   };
   addItem.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
-  body.append(h('div', { class: 'section' }, h('h3', {}, '完成标准'),
+  body.append(h('div', { class: 'section' }, h('h3', {}, 'Done when'),
     h('ul', { class: 'checklist' }, s.checklist.map((c) => h('li', { class: c.done ? 'done' : '' },
       h('label', {},
         h('input', { type: 'checkbox', checked: c.done, onchange: (e) => edit(s.id, (x) => { x.checklist.find((y) => y.id === c.id).done = e.target.checked; }) }),
         h('span', {}, c.text)),
       deleteButton(() => edit(s.id, (x) => { x.checklist = x.checklist.filter((y) => y.id !== c.id); }))))),
-    h('div', { class: 'add-row' }, addItem, h('button', { type: 'button', onclick: add }, '添加'))));
+    h('div', { class: 'add-row' }, addItem, h('button', { type: 'button', onclick: add }, 'Add'))));
 
   // progress notes, newest first
-  const noteBox = h('textarea', { rows: 2, placeholder: '写一条进展：做了什么、卡在哪、下一步打算' });
+  const noteBox = h('textarea', { rows: 2, placeholder: 'Progress note: what you did, where you are stuck, what comes next' });
   const addNote = () => {
     const text = noteBox.value.trim(); if (!text) return;
     const who = myName();
-    if (!who) { $('#me').focus(); notice('先在右上角填上你的名字，再写进展。', 'warn'); return; }
+    if (!who) { $('#me').focus(); notice('Enter your name at the top right before writing a note.', 'warn'); return; }
     edit(s.id, (x) => x.notes.push({ id: 'n' + uid(), who, at: today(), text }));
   };
   const notes = [...s.notes].reverse();
-  body.append(h('div', { class: 'section' }, h('h3', {}, '进展记录'),
-    h('div', { class: 'add-row' }, noteBox, h('button', { type: 'button', onclick: addNote }, '记录')),
+  body.append(h('div', { class: 'section' }, h('h3', {}, 'Progress notes'),
+    h('div', { class: 'add-row' }, noteBox, h('button', { type: 'button', onclick: addNote }, 'Save note')),
     notes.length ? h('ul', { class: 'notes' }, notes.map((n) => h('li', {},
       h('div', { class: 'note-meta' }, h('strong', {}, n.who), ' · ' + n.at,
         deleteButton(() => edit(s.id, (x) => { x.notes = x.notes.filter((y) => y.id !== n.id); }))),
       h('div', { class: 'note-text', html: md(n.text) }))))
-      : h('p', { class: 'empty' }, '还没有进展记录。')));
+      : h('p', { class: 'empty' }, 'No progress notes yet.')));
 
-  if (s.updated && s.updated.at) body.append(h('p', { class: 'updated' }, '最近一次发布修改:' + (s.updated.by || '?') + ' · ' + s.updated.at));
+  if (s.updated && s.updated.at) body.append(h('p', { class: 'updated' }, 'Last published change: ' + (s.updated.by || '?') + ' · ' + s.updated.at));
   return body;
 }
 
@@ -358,20 +358,20 @@ $('#discard').addEventListener('click', (() => {
   let armed = null;
   return (e) => {
     const b = e.currentTarget;
-    if (!armed) { b.textContent = '再点一次确认放弃'; armed = setTimeout(() => { armed = null; b.textContent = '放弃本机修改'; }, 3000); return; }
-    clearTimeout(armed); armed = null; b.textContent = '放弃本机修改';
-    doc = clone(base); saveDraft(); render(); notice('已放弃这台电脑上还没发布的修改。');
+    if (!armed) { b.textContent = 'Click again to discard'; armed = setTimeout(() => { armed = null; b.textContent = 'Discard local changes'; }, 3000); return; }
+    clearTimeout(armed); armed = null; b.textContent = 'Discard local changes';
+    doc = clone(base); saveDraft(); render(); notice('Discarded the unpublished changes in this browser.');
   };
 })());
 $('#editor').addEventListener('close', closeEditor);
 $('#token-save').addEventListener('click', async (e) => {
   e.preventDefault();
   const t = $('#token').value.trim();
-  if (!t) { $('#settings-msg').textContent = '请先粘贴令牌。'; return; }
-  $('#settings-msg').textContent = '正在检查令牌…';
-  try { await checkToken(t); token = t; $('#settings').close(); notice('令牌可用，现在可以发布了。令牌只存在这个页面里，刷新后要重新填。', 'ok'); }
+  if (!t) { $('#settings-msg').textContent = 'Paste a token first.'; return; }
+  $('#settings-msg').textContent = 'Checking the token…';
+  try { await checkToken(t); token = t; $('#settings').close(); notice('The token works; you can publish now. It is kept only in this page and must be entered again after a reload.', 'ok'); }
   catch (err) { $('#settings-msg').textContent = err.message; }
 });
-$('#token-clear').addEventListener('click', () => { token = ''; $('#token').value = ''; $('#settings-msg').textContent = '已清除。'; });
+$('#token-clear').addEventListener('click', () => { token = ''; $('#token').value = ''; $('#settings-msg').textContent = 'Cleared.'; });
 
 load();

@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G1 + L6 数据采集 · 进度</title>
+<title>G1 + L6 Data Collection · Progress</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-inner">
     <div class="brand">
-      <h1 id="title">G1 + L6 数据采集</h1>
+      <h1 id="title">G1 + L6 Data Collection</h1>
       <div class="progress"><div class="bar"><div id="progress-bar"></div></div><span id="progress-text"></span></div>
     </div>
     <div class="tools">
-      <label class="me">我是 <input id="me" placeholder="你的名字" autocomplete="off"></label>
-      <button id="refresh" type="button">获取最新</button>
-      <button id="discard" type="button" class="ghost" hidden>放弃本机修改</button>
-      <button id="publish" type="button">发布</button>
-      <button id="settings-btn" type="button" class="ghost">令牌设置</button>
+      <label class="me">I am <input id="me" placeholder="your name" autocomplete="off"></label>
+      <button id="refresh" type="button">Reload latest</button>
+      <button id="discard" type="button" class="ghost" hidden>Discard local changes</button>
+      <button id="publish" type="button">Publish</button>
+      <button id="settings-btn" type="button" class="ghost">Token</button>
     </div>
   </div>
 </header>
@@ -31,22 +31,22 @@
     <p id="source" class="source"></p>
   </section>
 
-  <section id="steps" class="steps"><p class="loading">正在读取…</p></section>
+  <section id="steps" class="steps"><p class="loading">Loading…</p></section>
 
   <section class="help">
-    <h2>怎么协作</h2>
+    <h2>How to collaborate</h2>
     <ul>
-      <li>打开这个页面就能看，不用登录。点每一步的标题展开详情。</li>
-      <li>改状态、填负责人和截止日期、勾完成标准、写进展、改说明、新增一步，这些修改先存在你这台电脑的浏览器里，顶部会显示「发布(N 步有修改)」。</li>
-      <li>点「发布」把修改写进仓库 <code>yuzhench/g1_robot_data_collection</code> 的 <code>docs/tasks.json</code>,别人刷新就能看到。发布需要两样东西：
+      <li>Anyone with the link can read this page; no sign-in. Click a step's title to open it.</li>
+      <li>Changes (status, owner, due date, done criteria, progress notes, description, new steps) are first saved in your browser; the top bar then shows "Publish (N steps changed)".</li>
+      <li>"Publish" writes them to <code>docs/tasks.json</code> in the repository <code>yuzhench/g1_robot_data_collection</code>; others see them after a reload. Publishing needs two things:
         <ul>
-          <li>你的 GitHub 账号是这个仓库的协作者(找 yuzhen 加);</li>
-          <li>一个 GitHub 令牌：协作者用 <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=g1%20progress%20board" target="_blank" rel="noopener">classic 令牌</a>,勾 <code>public_repo</code>;仓库主人也可以用 fine-grained 令牌(只选这个仓库,Contents 设为 Read and write)。</li>
+          <li>your GitHub account is a collaborator on this repository (ask yuzhen);</li>
+          <li>a GitHub token. Collaborators use a <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=g1%20progress%20board" target="_blank" rel="noopener">classic token</a> with the <code>public_repo</code> scope. The repository owner can also use a fine-grained token (this repository only, Contents: Read and write).</li>
         </ul>
       </li>
-      <li>令牌只存在当前页面的内存里，刷新后要重新填，不会被保存。</li>
-      <li>如果别人在你之后也发布了，页面会把你的修改合并到最新版上;两人改了同一处时，后发布的人的版本生效，页面会提示是哪几处。</li>
-      <li>这个网站是公开的，拿到链接的人都能看到。不要在这里写密码、令牌或其他敏感信息。</li>
+      <li>The token is kept only in the memory of this page. It is never stored, and must be entered again after a reload.</li>
+      <li>If someone published after you opened the page, your changes are merged onto the latest version. When two people changed the same field, the later publisher's value is kept and the page names the field.</li>
+      <li>This page is public: anyone with the link can read it. Do not write passwords, tokens or other sensitive information here.</li>
     </ul>
   </section>
 </main>
@@ -55,25 +55,25 @@
 
 <dialog id="editor">
   <form method="dialog" class="dlg wide">
-    <h2 id="editor-h">编辑这一步</h2>
-    <label class="field">标题 <input id="ed-title" required></label>
-    <label class="field">说明 <textarea id="ed-desc" rows="10"></textarea></label>
-    <p class="hint">说明的写法：空行分段;以「- 」开头的几行是列表;<code>`代码`</code>;<code>**加粗**</code>;<code>[文字](https://链接)</code>。</p>
-    <fieldset><legend>相关仓库</legend><div id="ed-repos" class="checks"></div></fieldset>
-    <div class="row"><button value="cancel" class="ghost" formnovalidate>取消</button><button value="save" class="primary">保存</button></div>
+    <h2 id="editor-h">Edit this step</h2>
+    <label class="field">Title <input id="ed-title" required></label>
+    <label class="field">Description <textarea id="ed-desc" rows="10"></textarea></label>
+    <p class="hint">Formatting: a blank line starts a new paragraph; lines starting with "- " form a list; <code>`code`</code>; <code>**bold**</code>; <code>[text](https://link)</code>.</p>
+    <fieldset><legend>Repositories</legend><div id="ed-repos" class="checks"></div></fieldset>
+    <div class="row"><button value="cancel" class="ghost" formnovalidate>Cancel</button><button value="save" class="primary">Save</button></div>
   </form>
 </dialog>
 
 <dialog id="settings">
   <form method="dialog" class="dlg">
-    <h2>GitHub 令牌</h2>
+    <h2>GitHub token</h2>
     <p id="settings-msg" class="msg"></p>
-    <label class="field">令牌 <input id="token" type="password" autocomplete="off" placeholder="ghp_… 或 github_pat_…"></label>
-    <p class="hint">协作者：用 <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=g1%20progress%20board" target="_blank" rel="noopener">classic 令牌</a>,勾 <code>public_repo</code>。仓库主人也可以用 fine-grained 令牌(只选这个仓库,Contents 设为 Read and write)。令牌只存在当前页面的内存里，刷新后要重新填。</p>
+    <label class="field">Token <input id="token" type="password" autocomplete="off" placeholder="ghp_… or github_pat_…"></label>
+    <p class="hint">Collaborators: use a <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=g1%20progress%20board" target="_blank" rel="noopener">classic token</a> with the <code>public_repo</code> scope. The repository owner can also use a fine-grained token (this repository only, Contents: Read and write). The token is kept only in the memory of this page and must be entered again after a reload.</p>
     <div class="row">
-      <button value="cancel" class="ghost" formnovalidate>关闭</button>
-      <button id="token-clear" type="button" class="ghost">清除令牌</button>
-      <button id="token-save" class="primary">检查并使用</button>
+      <button value="cancel" class="ghost" formnovalidate>Close</button>
+      <button id="token-clear" type="button" class="ghost">Clear token</button>
+      <button id="token-save" class="primary">Check and use</button>
     </div>
   </form>
 </dialog>
