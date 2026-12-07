@@ -240,9 +240,6 @@ function render() {
   document.title = P.title + ' · Progress';
   $('#title').textContent = P.title;
   $('#intro').innerHTML = md(P.intro);
-  $('#repos').replaceChildren(...P.repos.map((r) =>
-    h('a', { class: 'repo', href: r.url, target: '_blank', rel: 'noopener' },
-      h('span', { class: 'repo-name' }, r.name), h('span', { class: 'vis' }, r.visibility), h('span', { class: 'repo-desc' }, r.desc))));
 
   const n = doc.steps.length, done = doc.steps.filter((s) => s.status === 'done').length;
   $('#progress-text').textContent = `${done} / ${n} steps done`;

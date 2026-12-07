@@ -2,7 +2,7 @@
   "version": 1,
   "project": {
     "title": "G1 + L6 Data Collection",
-    "intro": "Data collection with the Unitree G1 humanoid and the Realhand L6 dexterous hand. The steps below are in order: what each step involves and when it counts as done.\n\nChange the status, set an owner and a due date, tick the checklist and write progress notes right on this page, then click **Publish** at the top right so everyone sees them.",
+    "intro": "Data collection with the Unitree G1 humanoid and the Realhand L6 dexterous hand. This page tracks the work step by step: what each step involves, when it counts as done, who owns it and how far it has got.",
     "repos": [
       {"id": "l6", "name": "realhand-L6", "url": "https://github.com/yuzhench/realhand-L6", "visibility": "public", "desc": "L6 hand: CAN driver, read/command loop, web panel, MANO mapping"},
       {"id": "pico", "name": "pico-goggle", "url": "https://github.com/yuzhench/pico-goggle", "visibility": "private", "desc": "PICO goggle and trackers"},

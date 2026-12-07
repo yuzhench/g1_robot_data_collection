@@ -27,28 +27,68 @@
   <div id="notice" hidden></div>
   <section class="intro">
     <div id="intro"></div>
-    <div id="repos" class="repos"></div>
-    <p id="source" class="source"></p>
   </section>
 
+  <div class="guide">
+    <section class="panel">
+      <h2>What is on GitHub</h2>
+      <p>Four repositories. The parent holds the other three as git submodules, so one clone gets everything.</p>
+      <table class="repo-table">
+        <thead><tr><th>Repository</th><th>Access</th><th>What goes there</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/yuzhench/g1_robot_data_collection" target="_blank" rel="noopener">g1_robot_data_collection</a></td>
+            <td><span class="vis-tag">public</span></td>
+            <td>The parent repository: this page (<code>docs/</code>) and the three repositories below as submodules.</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/yuzhench/realhand-L6" target="_blank" rel="noopener">realhand-L6</a></td>
+            <td><span class="vis-tag">public</span></td>
+            <td>Code for the L6 hand, already in place: CAN driver, read/command loop, web panel, MANO ↔ L6 retargeting. Steps 2, 4 and 5.</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/yuzhench/pico-goggle" target="_blank" rel="noopener">pico-goggle</a></td>
+            <td><span class="vis-tag">private</span> <span class="vis-tag empty">empty</span></td>
+            <td><strong>Push your PICO goggle and tracker code here.</strong> Steps 6 and 8.</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/yuzhench/G1-policy" target="_blank" rel="noopener">G1-policy</a></td>
+            <td><span class="vis-tag">private</span> <span class="vis-tag empty">empty</span></td>
+            <td><strong>Push your G1 body-motion code here.</strong> Steps 7 and 8.</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>Get the code</h3>
+      <pre><code>git clone --recurse-submodules git@github.com:yuzhench/g1_robot_data_collection.git</code></pre>
+      <p>The private repositories need an invitation from yuzhen; accept it on GitHub (or in the invitation email) first. To work on one part only, clone that repository directly, for example <code>git clone git@github.com:yuzhench/pico-goggle.git</code>.</p>
+      <h3>Push code</h3>
+      <ol>
+        <li>Work inside the sub-repository, for example <code>cd pico-goggle</code>. In a clone of the parent, a submodule sits on a fixed commit, so run <code>git checkout main</code> there first.</li>
+        <li>Commit and <code>git push</code> as usual. The code lands in that repository.</li>
+        <li>Optional: record the new commit in the parent from its root with <code>git add pico-goggle &amp;&amp; git commit -m "Bump pico-goggle" &amp;&amp; git push</code>. This needs write access to the parent.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>How to use this page</h2>
+      <ul>
+        <li>Each card below is one step, in order. Click a title to open it: what to do, the done criteria, references and progress notes. The step marked <span class="pill next">Next</span> is the first one not done yet.</li>
+        <li>Anyone with the link can read the page; no sign-in. To change something, enter your name at the top right, then set the status, owner or due date, tick done criteria, write a progress note, edit a description, or add a step. Changes are saved in your browser first.</li>
+        <li>Click <strong>Publish</strong> to share your changes. Publishing needs:
+          <ul>
+            <li>your GitHub account to be a collaborator on <code>g1_robot_data_collection</code> (ask yuzhen);</li>
+            <li>a GitHub token, entered under <strong>Token</strong>. Collaborators use a <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=g1%20progress%20board" target="_blank" rel="noopener">classic token</a> with the <code>public_repo</code> scope. The repository owner can also use a fine-grained token (this repository only, Contents: Read and write). The token stays in the memory of this page only and must be entered again after a reload.</li>
+          </ul>
+        </li>
+        <li>If someone published after you opened the page, your changes are merged onto the latest version. When two people changed the same field, the later publish wins and the page names the field.</li>
+        <li>Please write in English. The page is public: no passwords, tokens or other sensitive information.</li>
+      </ul>
+      <p id="source" class="source"></p>
+    </section>
+  </div>
+
+  <h2 class="steps-h">Steps</h2>
   <section id="steps" class="steps"><p class="loading">Loading…</p></section>
-
-  <section class="help">
-    <h2>How to collaborate</h2>
-    <ul>
-      <li>Anyone with the link can read this page; no sign-in. Click a step's title to open it.</li>
-      <li>Changes (status, owner, due date, done criteria, progress notes, description, new steps) are first saved in your browser; the top bar then shows "Publish (N steps changed)".</li>
-      <li>"Publish" writes them to <code>docs/tasks.json</code> in the repository <code>yuzhench/g1_robot_data_collection</code>; others see them after a reload. Publishing needs two things:
-        <ul>
-          <li>your GitHub account is a collaborator on this repository (ask yuzhen);</li>
-          <li>a GitHub token. Collaborators use a <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=g1%20progress%20board" target="_blank" rel="noopener">classic token</a> with the <code>public_repo</code> scope. The repository owner can also use a fine-grained token (this repository only, Contents: Read and write).</li>
-        </ul>
-      </li>
-      <li>The token is kept only in the memory of this page. It is never stored, and must be entered again after a reload.</li>
-      <li>If someone published after you opened the page, your changes are merged onto the latest version. When two people changed the same field, the later publisher's value is kept and the page names the field.</li>
-      <li>This page is public: anyone with the link can read it. Do not write passwords, tokens or other sensitive information here.</li>
-    </ul>
-  </section>
 </main>
 
 <datalist id="people"></datalist>
