@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 + L6 数据采集 · 进度</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <h1 id="title">G1 + L6 数据采集</h1>
+      <div class="progress"><div class="bar"><div id="progress-bar"></div></div><span id="progress-text"></span></div>
+    </div>
+    <div class="tools">
+      <label class="me">我是 <input id="me" placeholder="你的名字" autocomplete="off"></label>
+      <button id="refresh" type="button">获取最新</button>
+      <button id="discard" type="button" class="ghost" hidden>放弃本机修改</button>
+      <button id="publish" type="button">发布</button>
+      <button id="settings-btn" type="button" class="ghost">令牌设置</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="notice" hidden></div>
+  <section class="intro">
+    <div id="intro"></div>
+    <div id="repos" class="repos"></div>
+    <p id="source" class="source"></p>
+  </section>
+
+  <section id="steps" class="steps"><p class="loading">正在读取…</p></section>
+
+  <section class="help">
+    <h2>怎么协作</h2>
+    <ul>
+      <li>打开这个页面就能看，不用登录。点每一步的标题展开详情。</li>
+      <li>改状态、填负责人和截止日期、勾完成标准、写进展、改说明、新增一步，这些修改先存在你这台电脑的浏览器里，顶部会显示「发布(N 步有修改)」。</li>
+      <li>点「发布」把修改写进仓库 <code>yuzhench/g1_robot_data_collection</code> 的 <code>docs/tasks.json</code>,别人刷新就能看到。发布需要两样东西：
+        <ul>
+          <li>你的 GitHub 账号是这个仓库的协作者(找 yuzhen 加);</li>
+          <li>一个 GitHub 令牌：协作者用 <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=g1%20progress%20board" target="_blank" rel="noopener">classic 令牌</a>,勾 <code>public_repo</code>;仓库主人也可以用 fine-grained 令牌(只选这个仓库,Contents 设为 Read and write)。</li>
+        </ul>
+      </li>
+      <li>令牌只存在当前页面的内存里，刷新后要重新填，不会被保存。</li>
+      <li>如果别人在你之后也发布了，页面会把你的修改合并到最新版上;两人改了同一处时，后发布的人的版本生效，页面会提示是哪几处。</li>
+      <li>这个网站是公开的，拿到链接的人都能看到。不要在这里写密码、令牌或其他敏感信息。</li>
+    </ul>
+  </section>
+</main>
+
+<datalist id="people"></datalist>
+
+<dialog id="editor">
+  <form method="dialog" class="dlg wide">
+    <h2 id="editor-h">编辑这一步</h2>
+    <label class="field">标题 <input id="ed-title" required></label>
+    <label class="field">说明 <textarea id="ed-desc" rows="10"></textarea></label>
+    <p class="hint">说明的写法：空行分段;以「- 」开头的几行是列表;<code>`代码`</code>;<code>**加粗**</code>;<code>[文字](https://链接)</code>。</p>
+    <fieldset><legend>相关仓库</legend><div id="ed-repos" class="checks"></div></fieldset>
+    <div class="row"><button value="cancel" class="ghost" formnovalidate>取消</button><button value="save" class="primary">保存</button></div>
+  </form>
+</dialog>
+
+<dialog id="settings">
+  <form method="dialog" class="dlg">
+    <h2>GitHub 令牌</h2>
+    <p id="settings-msg" class="msg"></p>
+    <label class="field">令牌 <input id="token" type="password" autocomplete="off" placeholder="ghp_… 或 github_pat_…"></label>
+    <p class="hint">协作者：用 <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=g1%20progress%20board" target="_blank" rel="noopener">classic 令牌</a>,勾 <code>public_repo</code>。仓库主人也可以用 fine-grained 令牌(只选这个仓库,Contents 设为 Read and write)。令牌只存在当前页面的内存里，刷新后要重新填。</p>
+    <div class="row">
+      <button value="cancel" class="ghost" formnovalidate>关闭</button>
+      <button id="token-clear" type="button" class="ghost">清除令牌</button>
+      <button id="token-save" class="primary">检查并使用</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="merge.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
