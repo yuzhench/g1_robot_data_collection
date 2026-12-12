@@ -99,7 +99,7 @@
     {
       "id": "s3",
       "title": "Rokoko gloves: capture human hand motion and save it locally",
-      "status": "todo",
+      "status": "doing",
       "owner": "",
       "due": "",
       "repos": [],
@@ -123,29 +123,47 @@
         {
           "id": "c1",
           "text": "Rokoko Studio installed, gloves connected, live hand motion visible",
-          "done": false
+          "done": true
         },
         {
           "id": "c2",
           "text": "A program on the computer receives the hand motion data live (Rokoko protocol working)",
-          "done": false
+          "done": true
         },
         {
           "id": "c3",
           "text": "A recording is saved locally and can be read back",
+          "done": true
+        },
+        {
+          "id": "cz8kto0qey6",
+          "text": "Test on desktop computer in room with standalone robot arm",
           "done": false
         }
       ],
-      "notes": [],
+      "notes": [
+        {
+          "id": "nnjfaa7s65q",
+          "who": "Silvio",
+          "at": "2026-12-11",
+          "text": "Gloves connected over USB (WiFi on the guest network kept dropping). Live data read with the Rokoko Device SDK, not Studio. Recording (.npz, raw glove joints at ~83 Hz per hand) and read-back work in l6hand/rokoko.py and examples/08 and 09, on a local branch, not pushed yet."
+        },
+        {
+          "id": "ngzkcxvpoba",
+          "who": "Silvio",
+          "at": "2026-12-11",
+          "text": "Tested on one computer only so far (MacBook, macOS). Not yet tried on Linux or on the desktop computer in the robot room."
+        }
+      ],
       "updated": {
-        "by": "yuzhen",
-        "at": "2026-12-07"
+        "by": "Silvio",
+        "at": "2026-12-11"
       }
     },
     {
       "id": "s4",
       "title": "Human hand motion → L6: the retargeting in realhand-L6",
-      "status": "todo",
+      "status": "done",
       "owner": "",
       "due": "",
       "repos": [
@@ -158,29 +176,42 @@
         {
           "id": "c1",
           "text": "Rokoko hand data converted into the 21 MANO keypoints the retargeting takes",
-          "done": false
+          "done": true
         },
         {
           "id": "c2",
           "text": "Retargeting gives 6 joint values and the simulated hand (--sim) moves correctly",
-          "done": false
+          "done": true
         },
         {
           "id": "c3",
           "text": "The real hand follows the human hand",
-          "done": false
+          "done": true
         }
       ],
-      "notes": [],
+      "notes": [
+        {
+          "id": "nys14sjtrzv",
+          "who": "Silvio",
+          "at": "2026-12-11",
+          "text": "Rokoko OpenXR joints converted to 21 MANO keypoints, then mano_to_l6. Checked in sim and on both real hands (right and left) on 2026-12-11."
+        },
+        {
+          "id": "nkv7k6gvqgl",
+          "who": "Silvio",
+          "at": "2026-12-11",
+          "text": "So far tuned and checked on one operator only; needs a check with other people's hands."
+        }
+      ],
       "updated": {
-        "by": "yuzhen",
-        "at": "2026-12-07"
+        "by": "Silvio",
+        "at": "2026-12-11"
       }
     },
     {
       "id": "s5",
       "title": "Calibrate the range of motion of the human hand and the robot hand",
-      "status": "todo",
+      "status": "done",
       "owner": "",
       "due": "",
       "repos": [
@@ -193,23 +224,36 @@
         {
           "id": "c1",
           "text": "Range of each joint of the human hand measured",
-          "done": false
+          "done": true
         },
         {
           "id": "c2",
           "text": "Mapped to the range of the 6 L6 joints and put into the retargeting",
-          "done": false
+          "done": true
         },
         {
           "id": "c3",
           "text": "Checked on the real hand: when the human hand opens fully or makes a fist, the L6 reaches the matching position",
-          "done": false
+          "done": true
         }
       ],
-      "notes": [],
+      "notes": [
+        {
+          "id": "ncykl03u8xj",
+          "who": "Silvio",
+          "at": "2026-12-11",
+          "text": "Three-pose calibration (open, fist, thumb-index pinch). Each joint is stretched so the operator's open hand gives 255 and fist 0. The thumb is mapped separately from glove angles. Pinch matches the thumb-to-fingertip distance. Checked by eye on the real hands. The L6 thumb cannot reach the ring or little fingertips."
+        },
+        {
+          "id": "n8e49v2vswc",
+          "who": "Silvio",
+          "at": "2026-12-11",
+          "text": "So far tuned and checked on one operator only; needs a check with other people's hands."
+        }
+      ],
       "updated": {
-        "by": "yuzhen",
-        "at": "2026-12-07"
+        "by": "Silvio",
+        "at": "2026-12-11"
       }
     },
     {
